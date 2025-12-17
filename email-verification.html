@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Email</title>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+</head>
+<body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f5f7fa;">
+    <table role="presentation" style="width: 100%; border-collapse: collapse; background-color: #f5f7fa;">
+        <tr>
+            <td align="center" style="padding: 40px 20px;">
+                <table role="presentation" style="max-width: 600px; width: 100%; border-collapse: collapse; background-color: #ffffff; border-radius: 16px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);">
+                    
+                    <!-- Header with Logo and Brand -->
+                    <tr>
+                        <td style="padding: 40px 40px 30px; text-align: center; background: linear-gradient(135deg, #1C6BFF 0%, #0052CC 100%); border-radius: 16px 16px 0 0;">
+                            <!-- Replace with your logo URL -->
+                            <div style="background-color: white; width: 80px; height: 80px; border-radius: 20px; margin: 0 auto 20px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);">
+                                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#1C6BFF"/>
+                                    <path d="M2 17L12 22L22 17V12L12 17L2 12V17Z" fill="#0052CC"/>
+                                </svg>
+                            </div>
+                            <h1 style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 700; letter-spacing: -0.5px;">Verify Your Email</h1>
+                        </td>
+                    </tr>
+                    
+                    <!-- Main Content -->
+                    <tr>
+                        <td style="padding: 40px;">
+                            <p style="margin: 0 0 20px; color: #1A1D21; font-size: 16px; line-height: 1.6;">
+                                Hello <strong>%DISPLAY_NAME%</strong>,
+                            </p>
+                            
+                            <p style="margin: 0 0 20px; color: #64748B; font-size: 16px; line-height: 1.6;">
+                                Thank you for signing up! To complete your registration and access all features, please verify your email address by clicking the button below.
+                            </p>
+                            
+                            <!-- Verification Button -->
+                            <table role="presentation" style="margin: 30px 0; width: 100%;">
+                                <tr>
+                                    <td align="center">
+                                        <a href="%LINK%" style="display: inline-block; padding: 16px 48px; background: linear-gradient(135deg, #1C6BFF 0%, #0052CC 100%); color: #ffffff; text-decoration: none; font-weight: 600; font-size: 16px; border-radius: 12px; box-shadow: 0 4px 12px rgba(28, 107, 255, 0.3);">
+                                            Verify Email Address
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                            
+                            <!-- Alternative Link -->
+                            <div style="margin: 30px 0; padding: 20px; background-color: #F8FAFF; border-radius: 12px; border-left: 4px solid #1C6BFF;">
+                                <p style="margin: 0 0 10px; color: #64748B; font-size: 14px; font-weight: 600;">
+                                    Button not working?
+                                </p>
+                                <p style="margin: 0; color: #64748B; font-size: 14px; line-height: 1.5;">
+                                    Copy and paste this link into your browser:
+                                </p>
+                                <p style="margin: 10px 0 0; word-break: break-all;">
+                                    <a href="%LINK%" style="color: #1C6BFF; text-decoration: none; font-size: 14px;">%LINK%</a>
+                                </p>
+                            </div>
+                            
+                            <!-- Security Notice -->
+                            <div style="margin: 30px 0 0; padding: 16px; background-color: #FFF4E6; border-radius: 12px; border: 1px solid #FFE4B3;">
+                                <p style="margin: 0; color: #B45309; font-size: 14px; line-height: 1.5;">
+                                    <strong>⚠️ Security Notice:</strong> If you didn't create an account with us, please ignore this email or contact our support team.
+                                </p>
+                            </div>
+                            
+                            <!-- Expiration Notice -->
+                            <p style="margin: 20px 0 0; color: #94A3B8; font-size: 14px; line-height: 1.5; text-align: center;">
+                                This verification link will expire in 24 hours for security reasons.
+                            </p>
+                        </td>
+                    </tr>
+                    
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 30px 40px; background-color: #F8FAFF; border-radius: 0 0 16px 16px; border-top: 1px solid #E2E8F0;">
+                            <p style="margin: 0 0 10px; color: #1A1D21; font-size: 16px; font-weight: 600;">
+                                Best regards,
+                            </p>
+                            <p style="margin: 0 0 20px; color: #64748B; font-size: 16px;">
+                                The <strong>%APP_NAME%</strong> Team
+                            </p>
+                            
+                            <!-- Social Links (Optional) -->
+                            <table role="presentation" style="margin: 20px 0 0;">
+                                <tr>
+                                    <td>
+                                        <p style="margin: 0; color: #94A3B8; font-size: 12px; line-height: 1.5;">
+                                            Need help? Contact us at 
+                                            <a href="mailto:support@yourapp.com" style="color: #1C6BFF; text-decoration: none;">support@yourapp.com</a>
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                </table>
+                
+                <!-- Footer Text -->
+                <table role="presentation" style="max-width: 600px; width: 100%; margin-top: 20px;">
+                    <tr>
+                        <td align="center">
+                            <p style="margin: 0; color: #94A3B8; font-size: 12px; line-height: 1.5;">
+                                This email was sent to you because you registered for a %APP_NAME% account.
+                            </p>
+                            <p style="margin: 10px 0 0; color: #94A3B8; font-size: 12px;">
+                                © 2024 %APP_NAME%. All rights reserved.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <script>
+        // Firebase configuration - REPLACE WITH YOUR CONFIG
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+
+        // Handle email verification
+        function handleVerification() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const mode = urlParams.get('mode');
+            const oobCode = urlParams.get('oobCode');
+            const apiKey = urlParams.get('apiKey');
+
+            if (mode === 'verifyEmail' && oobCode) {
+                firebase.auth().applyActionCode(oobCode)
+                    .then(() => {
+                        // Email verified successfully
+                        document.body.innerHTML = `
+                            <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+                                <h1 style="color: #1C6BFF;">✅ Email Verified!</h1>
+                                <p>Your email has been successfully verified.</p>
+                                <p>You can now close this page and return to the app.</p>
+                                <a href="YOUR_APP_URL" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background: #1C6BFF; color: white; text-decoration: none; border-radius: 8px;">
+                                    Open App
+                                </a>
+                            </div>
+                        `;
+                    })
+                    .catch((error) => {
+                        // Handle error
+                        document.body.innerHTML = `
+                            <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+                                <h1 style="color: #ef4444;">❌ Verification Failed</h1>
+                                <p>${error.message}</p>
+                                <p>The link may have expired or already been used.</p>
+                            </div>
+                        `;
+                    });
+            }
+        }
+
+        // Run verification on page load
+        handleVerification();
+    </script>
+</body>
+</html>
